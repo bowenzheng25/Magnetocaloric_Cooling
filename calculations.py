@@ -1,14 +1,23 @@
-def reluctance (length, mu, area):
-    return length/(mu*area)
+import math
 
-A_cross_section = 0.0004 # m^2
+def reluctance (length, mu, mu_air, area):
+    return length/(mu*mu_air*area)
+
+A_cross_section = 0.00048 # m^2
 N = 250 # Number of turns
 I = 2 # Amps
 NI = N*I # Voltage equivalent for magnetic circuits
-R_y1 = reluctance(0.03, 0.00035, A_cross_section) # units are m, H/m, m^2
-R_y2 = reluctance(0.1, 0.00035, A_cross_section) # units are m, H/m, m^2
-R_g = reluctance(0.1, 0.00000125663753, A_cross_section) # units are m, H/m, m^2
-R_pm = reluctance(0.0127, 0.00000125663753, A_cross_section) # units are m, H/m, m^2
+L_y1 = 0.054
+L_y2 = 0.040
+L_y3 = 0.054
+L_gap = 0.00508
+mu_steel = 44209.70641 # from looking at BH graph and finding the slope
+mu_pm = 1.05
+mu_air = 4*math.pi*10**-7
+R_y1 = reluctance(L_y1, mu_steel, mu_air, A_cross_section) # units are m, H/m, m^2
+R_y2 = reluctance(L_y2+L_y3, mu_steel, mu_air, A_cross_section) # units are m, H/m, m^2
+R_g = reluctance(L_gap, 1, mu_air, A_cross_section) # units are m, H/m, m^2
+R_pm = reluctance(L_gap, mu_pm, mu_air, A_cross_section) # units are m, H/m, m^2
 flux_pm = 0.5*A_cross_section # Wb
 
 
